@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070815">
+  <title>The Heart of Code</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="app" data-state="intro">
+    <section id="intro">
+      <p class="eyebrow">A little program, made for you.</p>
+      <h1>Someone is compiling a heart...</h1>
+      <button id="runBtn" type="button">Run the program</button>
+    </section>
+    <section id="stage" aria-label="The program and the heart">
+      <div id="editor">
+        <div class="titlebar"><span class="dots"><i></i><i></i><i></i></span><span id="fileName">for_you.py</span></div>
+        <pre id="code" aria-label="Source code"><code id="codeText"></code><span id="caret"></span></pre>
+        <div class="statusbar"><span id="statusText">Ready</span><span id="progressPct">0%</span>
+          <div id="progressTrack"><div id="progressFill"></div></div></div>
+      </div>
+      <div id="heartZone" aria-hidden="true"></div>
+    </section>
+    <section id="message" aria-live="polite">
+      <p id="msgQuote">Some things are too beautiful to be written in words.<br>So I wrote them in code.</p>
+      <h2 id="msgTo"></h2>
+      <p id="msgBody"></p>
+      <p id="msgDate"></p>
+      <p id="msgSmall">You are the only output I never want to change.</p>
+      <button id="closeMsgBtn" type="button">Close</button>
+    </section>
+    <div id="hud">
+      <div class="hud-left"><span id="clock"></span><span id="sysStatus">SYSTEM STATUS: IN LOVE</span></div>
+      <div class="hud-timer"><span id="timer"></span></div>
+      <div class="hud-buttons">
+        <button id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle music" title="Music">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </button>
+        <button id="replayBtn" type="button" aria-label="Replay" title="Replay">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <button id="readBtn" type="button" aria-label="Read the message" title="Read the message">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="btn-label">Read the message</span>
+        </button>
+        <button id="settingsBtn" type="button" aria-label="Edit the message" title="Edit the message">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </div>
+    </div>
+    <aside id="settings" hidden>
+      <form id="settingsForm">
+        <label>Name <input id="cfgName" type="text" maxlength="60"></label>
+        <label>Message <textarea id="cfgMessage" rows="4" maxlength="400"></textarea></label>
+        <label>Anniversary date <input id="cfgDate" type="date"></label>
+        <div class="row"><button id="cfgSave" type="submit">Save</button><button id="cfgReset" type="button">Reset</button><button id="cfgClose" type="button">Close</button></div>
+      </form>
+    </aside>
+    <audio id="bgm" loop preload="metadata"></audio>
+  </div>
+  <script src="noi-dung.js"></script><script src="heart.js"></script><script src="app.js"></script>
+</body>
+</html>
